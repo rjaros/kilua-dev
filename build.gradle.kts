@@ -1,5 +1,4 @@
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 
 plugins {
@@ -14,7 +13,6 @@ plugins {
 
 extra["mainClassName"] = "website.MainKt"
 
-@OptIn(ExperimentalWasmDsl::class)
 kotlin {
     jvmToolchain(25)
     jvm {
@@ -38,7 +36,7 @@ kotlin {
         }
         binaries.executable()
         compilerOptions {
-            target.set("es2015")
+            target.set("es2020")
         }
     }
     wasmJs {
@@ -53,7 +51,7 @@ kotlin {
         }
         binaries.executable()
         compilerOptions {
-            target.set("es2015")
+            target.set("es2020")
         }
     }
     applyDefaultHierarchyTemplate()
@@ -71,12 +69,12 @@ kotlin {
         }
         getByName("webMain") {
             dependencies {
-                implementation(npm("daisyui", libs.versions.daisyui.get()))
-                implementation(npm("@tailwindcss/typography", libs.versions.tailwindcss.typography.get()))
-                implementation(npm("marked-alert", libs.versions.marked.alert.get()))
-                implementation(npm("marked-gfm-heading-id", libs.versions.marked.gfm.heading.id.get()))
-                implementation(npm("marked-highlight", libs.versions.marked.highlight.get()))
-                implementation(npm("highlight.js", libs.versions.highlightjs.get()))
+                npm("daisyui", libs.versions.daisyui.get())
+                npm("@tailwindcss/typography", libs.versions.tailwindcss.typography.get())
+                npm("marked-alert", libs.versions.marked.alert.get())
+                npm("marked-gfm-heading-id", libs.versions.marked.gfm.heading.id.get())
+                npm("marked-highlight", libs.versions.marked.highlight.get())
+                npm("highlight.js", libs.versions.highlightjs.get())
                 implementation(libs.kilua)
                 implementation(libs.kilua.tailwindcss)
                 implementation(libs.kilua.routing)
@@ -107,7 +105,7 @@ vite {
     autoRewriteIndex.set(true)
     plugin("@tailwindcss/vite", "tailwindcss", libs.versions.tailwindcss.asProvider().get())
     build {
-        target = "es2015"
+        target = "es2020"
     }
     server {
         port = 3000
