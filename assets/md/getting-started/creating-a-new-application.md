@@ -10,9 +10,9 @@ The template project uses Gradle version catalog. All plugins and dependencies a
 
 ```toml
 [versions]
-kilua = "0.0.36-RC"
-kotlin = "2.4.20-RC"
-compose = "1.12.0-rc01"
+kilua = "0.0.37"
+kotlin = "2.5.0"
+compose = "1.13.0"
 
 [libraries]
 kilua = { module = "dev.kilua:kilua", version.ref = "kilua" }
@@ -60,7 +60,7 @@ kotlin {
         }
         binaries.executable()
         compilerOptions {
-            target.set("es2015")
+            target.set("es2020")
         }
     }
     wasmJs {
@@ -81,7 +81,7 @@ kotlin {
         }
         binaries.executable()
         compilerOptions {
-            target.set("es2015")
+            target.set("es2020")
         }
     }
     sourceSets {
